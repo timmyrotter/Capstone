@@ -1,0 +1,122 @@
+:root {
+    --primary: #145da0;
+    --light: #f5f7fb;
+    --text: #1f2933;
+    --muted: #5a6774;
+    --accent: #e1effa;
+}
+
+* { box-sizing: border-box; }
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 1.5rem;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+h1 a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.lead {
+    color: var(--muted);
+    margin-bottom: 1rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    font-weight: 600;
+    color: var(--text);
+}
+
+input[type="number"] {
+    margin-top: 0.35rem;
+    padding: 0.65rem;
+    border-radius: 8px;
+    border: 1px solid #d4d9e1;
+    font-size: 1rem;
+}
+
+button, .button {
+    margin-top: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+button:hover, .button:hover {
+    background: #0f4c81;
+}
+
+.alert {
+    background: #ffe9e9;
+    border: 1px solid #f5c2c2;
+    color: #8a1f1f;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+}
+
+table th, table td {
+    padding: 0.6rem;
+    border-bottom: 1px solid #e5e9f0;
+    text-align: left;
+}
+
+table th {
+    background: var(--accent);
+}
+
+.probability {
+    font-size: 1.1rem;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    margin-top: 2rem;
+}

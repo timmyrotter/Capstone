@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+    <h2>Enter today’s conditions</h2>
+    <p class="lead">We will look for similar historical days in the dataset and infer what tomorrow might bring.</p>
+
+    {% if errors %}
+    <div class="alert">
+        <strong>There were problems with your submission:</strong>
+        <ul>
+            {% for error in errors %}<li>{{ error }}</li>{% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <form action="{{ url_for('predict') }}" method="post" class="form-grid">
+        <label>
+            CAPE
+            <input type="number" step="any" name="cape" required value="{{ previous_inputs.cape if previous_inputs else '' }}">
+        </label>
+        <label>
+            Surface Temperature
+            <input type="number" step="any" name="surface_temp" required value="{{ previous_inputs.surface_temp if previous_inputs else '' }}">
+        </label>
+        <label>
+            Dewpoint
+            <input type="number" step="any" name="dewpoint" required value="{{ previous_inputs.dewpoint if previous_inputs else '' }}">
+        </label>
+        <label>
+            Wind Shear
+            <input type="number" step="any" name="wind_shear" required value="{{ previous_inputs.wind_shear if previous_inputs else '' }}">
+        </label>
+        <label>
+            Humidity
+            <input type="number" step="any" name="humidity" required value="{{ previous_inputs.humidity if previous_inputs else '' }}">
+        </label>
+        <button type="submit">Find analogs</button>
+    </form>
+</section>
+{% endblock %}

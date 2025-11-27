@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Analog Weather Forecaster</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1><a href="{{ url_for('index') }}">Analog Weather Forecaster</a></h1>
+        <p class="tagline">Find historical lookalikes to guess what tomorrow may bring.</p>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <p>Built for a classroom project. No external databases — everything comes from a CSV file.</p>
+    </footer>
+</body>
+</html>

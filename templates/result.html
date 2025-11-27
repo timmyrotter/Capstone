@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+    {% if error %}
+        <div class="alert">
+            {{ error }}
+        </div>
+        <a class="button" href="{{ url_for('index') }}">Back to form</a>
+    {% else %}
+        <h2>Forecast</h2>
+        <p class="lead">{{ label }}</p>
+        <p class="probability">Probability based on analogs: <strong>{{ probability }}%</strong></p>
+
+        <h3>Similar historical days</h3>
+        <p class="muted">Lower distance means a closer match.</p>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Location</th>
+                        <th>Severe Tomorrow</th>
+                        <th>Distance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in similar_days.itertuples() %}
+                    <tr>
+                        <td>{{ row.date }}</td>
+                        <td>{{ row.location }}</td>
+                        <td>{{ row.severe_tomorrow }}</td>
+                        <td>{{ '%.3f'|format(row.distance) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <a class="button" href="{{ url_for('index') }}">Try another forecast</a>
+    {% endif %}
+</section>
+{% endblock %}
